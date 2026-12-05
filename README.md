@@ -28,35 +28,24 @@ Repositório destinado ao armazenamento das atividades, roteiros práticos e pro
 - [x] **Roteiro 07:** Criando modelos e relacionamento com Django
 - [x] **Roteiro 08:** Criando modelos e relacionamento muitos-para-muitos com Django
 - [x] **Roteiro 09:** Formulário HTML e o ciclo CRUD com Django
+- [x] **Roteiro 10:** Editar e remover: finalizando o ciclo CRUD com Django
 
 ---
 
 ## Demonstração do Sistema em Execução
 
+### Roteiro — Editar e remover: finalizando o ciclo CRUD com Django (Parte 6)
 
-### Roteiro 08 - Relacionamento Muitos-para-Muitos com Django (Parte 4)
+Nesta parte o ciclo **CRUD** foi concluído na interface pública com **Update** e **Delete**: rotas parametrizadas com `<int:id>`, busca segura com `get_object_or_404`, reaproveitamento do `MensagemForm` com `instance` e extração de `_aplicar_tags` na edição, além da página de confirmação e exclusão via `POST` protegida por `{% csrf_token %}`.
 
-Nesta parte foi criado o model `Tag` e o relacionamento N:N com `Mensagem` (`ManyToManyField`), com registro no painel administrativo (seletor `filter_horizontal` e filtro por tags), migration aplicada, dados inseridos pelo shell do Django e exibição das tags na página inicial.
+**Página inicial com mensagens e ações de editar e remover**
+![Página inicial com mensagens e links editar e remover - Parte 6](backend/demo-django/docs/images/roteiro6a.png)[cite: 5]
 
-**Edição de mensagem com tags no painel administrativo**
-![Painel administrativo com tags - Parte 4](backend/demo-django/docs/images/DemoDjangoTailwindParte4Admin.png)
+**Confirmação antes de remover mensagem**
+![Tela de confirmação de remoção de mensagem - Parte 6](backend/demo-django/docs/images/roteiro6b.jpg)[cite: 4]
 
-**Página inicial exibindo categorias e tags**
-![Aplicação Django em execução - Parte 4](backend/demo-django/docs/images/DemoDjangoTailwindParte4.png)
-
-
-### Roteiro 09 - Formulário HTML e o ciclo CRUD com Django (Parte 5)
-
-Nesta parte foi implementado o **C** (Create) do CRUD na página pública: criação do `MensagemForm` com `ModelForm`, view `nova_mensagem` tratando GET e POST, nova rota `/nova/`, template do formulário protegido com `{% csrf_token %}`, criação automática das tags digitadas pelo visitante (com `slugify` e `get_or_create`), padrão Post/Redirect/Get e aviso de sucesso com o framework de *messages*.
-
-**Página inicial com o botão "+ Nova mensagem"**
-![Página inicial com botão de nova mensagem - Parte 5](backend/demo-django/docs/images/DemoDjangoTailwindParte5Home.png)
-
-**Formulário de nova mensagem preenchido**
-![Formulário de nova mensagem - Parte 5](backend/demo-django/docs/images/DemoDjangoTailwindParte5Form.png)
-
-**Página inicial após publicar pelo formulário**
-![Mensagem publicada pelo formulário - Parte 5](backend/demo-django/docs/images/DemoDjangoTailwindParte5.png)
+**Caso de borda: ID inexistente retornando 404**
+![Página 404 ao acessar /mensagens/9999/editar/ - Parte 6](backend/demo-django/docs/images/roteiro6c.png)[cite: 3]
 
 ---
 
