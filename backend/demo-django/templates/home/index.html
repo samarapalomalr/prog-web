@@ -22,7 +22,7 @@
     </header>
 
     <main class="container mx-auto px-6 py-12">
-        {# NOVO (Parte 5): avisos temporários (flash messages) #}
+        {# Parte 5: avisos temporários (flash messages) #}
         {% if messages %}
             {% for message in messages %}
                 <div class="max-w-3xl mb-6 px-4 py-3 rounded-lg bg-emerald-500/20 text-emerald-200 text-sm">
@@ -70,7 +70,7 @@
                 <a href="/admin/" class="text-indigo-300 underline hover:text-indigo-200">painel admin</a>.
             </p>
 
-            {# NOVO (Parte 5): botão para o formulário público #}
+            {# Parte 5: botão para o formulário público #}
             <a href="/nova/"
                class="inline-block mb-6 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-semibold transition">
                 + Nova mensagem
@@ -100,6 +100,14 @@
                             {% endif %}
                             <span class="text-xs text-slate-400">por {{ m.autor }} · </span>
                             <span class="text-xs text-slate-500">{{ m.criada_em|date:"d/m/Y H:i" }}</span>
+
+                            {# NOVO (Parte 6): links para editar e remover #}
+                            <div class="flex gap-3 mt-1">
+                                <a href="{% url 'editar_mensagem' m.id %}"
+                                   class="text-xs text-indigo-300 hover:text-indigo-200 underline">editar</a>
+                                <a href="{% url 'remover_mensagem' m.id %}"
+                                   class="text-xs text-red-400 hover:text-red-300 underline">remover</a>
+                            </div>
                         </li>
                     {% endfor %}
                 </ul>
