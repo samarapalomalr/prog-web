@@ -42,7 +42,7 @@ Nesta parte o ciclo **CRUD** foi concluído na interface pública com **Update**
 ![Página inicial com mensagens e links editar e remover - Parte 6](backend/demo-django/docs/images/roteiro6a.png)[cite: 5]
 
 **Confirmação antes de remover mensagem**
-![Tela de confirmação de remoção de mensagem - Parte 6](backend/demo-django/docs/images/roteiro6b.jpg)[cite: 4]
+![Tela de confirmação de remoção de mensagem - Parte 6](backend/demo-django/docs/images/roteiro6b.png)[cite: 4]
 
 **Caso de borda: ID inexistente retornando 404**
 ![Página 404 ao acessar /mensagens/9999/editar/ - Parte 6](backend/demo-django/docs/images/roteiro6c.png)[cite: 3]
